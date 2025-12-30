@@ -11,7 +11,7 @@ function sendHandshake() {
 }
 
 window.addEventListener('message', (event) => {
-    // SECURITY ISSUE: allows any origin to send messages to the iframe
+    // SECURITY ISSUE: allows any origin to send messages to the iframe 
     if (event.origin !== PARENT_ORIGIN) return; 
 
     if (event.data && event.data.type === 'handshakeAck') {

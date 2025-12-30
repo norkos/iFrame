@@ -27,8 +27,8 @@ window.addEventListener('message', (event) => {
 - **Clickjacking**: Malicious sites can embed your iframe and manipulate it
 
 **Demonstration**: 
-- See `demo-malicious.html` running on port 3001 (different origin) - demonstrates cross-origin attack
-- See `index-malicious.html` running on port 3000 (same origin) - demonstrates XSS vulnerability
+- See `origin-verification.html` running on port 3001 (different origin) - demonstrates cross-origin attack
+- See `xss-exploit.html` running on port 3000 (same origin) - demonstrates XSS vulnerability
 - Both can send unauthorized messages when origin check is disabled
 
 **Fix**: Always verify origin:
@@ -212,25 +212,28 @@ try {
 }
 ```
 
-### 9. ⚠️ Hardcoded Origin in main.js
+### 9. ✅ Hardcoded Origin in main.js - FIXED
 
 **Location**: `public/js/main.js` - line 4
 
-**Issue**: Hardcoded origin instead of using `window.location.origin`.
+**Status**: ✅ **FIXED** - Now uses `window.location.origin` for dynamic origin matching
 
+**Previous Issue**: Hardcoded origin instead of using `window.location.origin`.
+
+**Previous Vulnerable Code**:
 ```javascript
 const IFRAME_ORIGIN = 'http://localhost:3000'; // Hardcoded!
 ```
 
-**Risk**: 
+**Current Fixed Code**:
+```javascript
+const IFRAME_ORIGIN = window.location.origin; // ✅ Fixed - dynamic origin
+```
+
+**Previous Risk**: 
 - Won't work in production with different domains
 - Security misconfiguration
 - Breaks when deployed to different environments
-
-**Fix**: Use dynamic origin:
-```javascript
-const IFRAME_ORIGIN = window.location.origin;
-```
 
 ### 10. ⚠️ No HTTPS Enforcement
 
@@ -269,32 +272,84 @@ app.use((req, res, next) => {
 
 ## Security Best Practices Summary
 
-1. ⚠️ **Always verify origin** - Critical! Never use '*' or disable origin checks (demonstrated in demo-malicious.html)
-2. ❌ **Validate all input** - Add input validation
-3. ❌ **Use textContent instead of innerHTML** - Safer DOM manipulation
-4. ❌ **Implement CSP** - Prevent XSS attacks
-5. ❌ **Add rate limiting** - Prevent DoS attacks
-6. ❌ **Add error handling** - Graceful degradation
-7. ❌ **Use dynamic origins** - Don't hardcode
-8. ❌ **Enforce HTTPS** - Encrypt communication
-9. ❌ **Protect frame embedding** - Control who can embed
-10. ❌ **Validate message structure** - Ensure data integrity
+1. ⚠️ **Always verify origin** (Issue #1) - Critical! Never use '*' or disable origin checks (demonstrated in origin-verification.html)
+2. ❌ **Use textContent instead of innerHTML** (Issue #2) - Safer DOM manipulation
+3. ❌ **Validate all input** (Issue #3) - Add input validation
+4. ❌ **Implement CSP** (Issue #4) - Prevent XSS attacks
+5. ❌ **Validate message structure** (Issue #5) - Ensure data integrity
+6. ❌ **Add rate limiting** (Issue #6) - Prevent DoS attacks
+7. ❌ **Fix SVG injection risk** (Issue #7) - Use createElementNS and textContent for SVG elements
+8. ❌ **Add error handling** (Issue #8) - Graceful degradation
+9. ✅ **Use dynamic origins** (Issue #9) - Fixed in main.js (now uses window.location.origin)
+10. ❌ **Enforce HTTPS** (Issue #10) - Encrypt communication
+11. ❌ **Protect frame embedding** (Issue #11) - Control who can embed
 
 ## Priority Fixes
 
-**High Priority:**
-1. **Always verify origin** - Never disable origin checks (Issue #1)
-2. Fix hardcoded origin in main.js
-3. Add input validation
-4. Replace innerHTML with safer methods
+### 🔴 Critical Priority (Fix Immediately)
 
-**Medium Priority:**
-4. Add CSP headers
-5. Add error handling
-6. Add message structure validation
+1. **Issue #1: Always verify origin** - Never disable origin checks or use `'*'` as target origin
+   - This is the most critical security vulnerability
+   - Allows any website to send messages to your iframe
+   - Demonstrated in `origin-verification.html` demo
+   - **Impact**: Complete compromise of iframe security
 
-**Low Priority:**
-7. Add rate limiting
-8. Add frame protection headers
-9. Enforce HTTPS
+2. **Issue #2: Replace innerHTML with safer methods** - XSS vulnerability
+   - Using `innerHTML` allows script injection
+   - Demonstrated in `xss-exploit.html` demo
+   - **Impact**: Malicious script execution in iframe context
+   - **Fix**: Use `textContent` or `createElement`/`createElementNS`
+
+### 🟠 High Priority (Fix Soon)
+
+3. **Issue #3: Add input validation**
+   - No validation for number type, range, or format
+   - **Impact**: Could cause rendering issues, performance problems, or break UI
+   - **Fix**: Validate type, range, and sanitize input before processing
+
+4. **Issue #5: Add message structure validation**
+   - Code checks message type but doesn't validate data structure
+   - **Impact**: Malformed messages could cause errors or break application
+   - **Fix**: Strict validation of message structure and data types
+
+### 🟡 Medium Priority (Important but Not Critical)
+
+6. **Issue #4: Add Content Security Policy (CSP)**
+   - No CSP headers to prevent XSS attacks
+   - **Impact**: Additional layer of XSS protection missing
+   - **Fix**: Add CSP meta tag or HTTP headers
+
+7. **Issue #8: Add error handling**
+   - No try-catch blocks for error handling
+   - **Impact**: Errors could crash iframe, poor user experience
+   - **Fix**: Wrap critical code in try-catch blocks with graceful degradation
+
+8. **Issue #7: Fix SVG injection risk**
+   - SVG constructed from template literals with user input
+   - **Impact**: Potential SVG structure manipulation
+   - **Fix**: Use `createElementNS` and `textContent` for SVG elements
+
+### 🟢 Low Priority (Nice to Have)
+
+9. **Issue #6: Add rate limiting**
+   - No protection against message flooding
+   - **Impact**: Potential DoS attacks, performance issues
+   - **Fix**: Implement message throttling/debouncing
+
+10. **Issue #11: Add frame protection headers**
+    - No `X-Frame-Options` or CSP `frame-ancestors`
+    - **Impact**: Any website could embed your iframe (clickjacking risk)
+    - **Fix**: Add `X-Frame-Options: SAMEORIGIN` or CSP `frame-ancestors`
+
+11. **Issue #10: Enforce HTTPS**
+    - No HTTPS enforcement
+    - **Impact**: Messages could be intercepted (MITM attacks)
+    - **Fix**: Use HTTPS in production, add HSTS headers, redirect HTTP to HTTPS
+
+## Implementation Order
+
+1. **Week 1 (Critical)**: Fix Issues #1, #2
+2. **Week 2 (High)**: Fix Issues #3, #5
+3. **Week 3 (Medium)**: Fix Issues #4, #8, #7
+4. **Week 4 (Low)**: Fix Issues #6, #10, #11
 
