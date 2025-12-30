@@ -95,19 +95,30 @@ The project includes security demos that demonstrate vulnerabilities when securi
 ├── server.js                  # Express server (port 3000)
 ├── server-malicious.js        # Malicious demo server (port 3001) for security demonstration
 ├── package.json               # Dependencies
-├── public/
-│   ├── index.html             # Small numbers page (1-10)
-│   ├── index-large.html       # Large numbers page (101-110)
-│   ├── iframe.html            # Shared iFrame that receives and displays numbers
-│   ├── malicious/             # Security demonstration files
-│   │   ├── xss-exploit.html          # XSS demo (same origin, port 3000) - JavaScript inline
-│   │   └── origin-verification.html  # Cross-origin demo (port 3001) - JavaScript inline
-│   ├── css/                   # Shared stylesheets
-│   │   ├── style.css          # Styles for main pages
-│   │   └── iframe.css         # Styles for iframe
-│   └── js/                     # Production JavaScript files
-│       ├── main.js            # JavaScript for production pages
-│       └── iframe.js          # JavaScript for iframe
+├── index.html                 # Small numbers page (1-10)
+├── index-large.html           # Large numbers page (101-110)
+├── iframe.html                # Shared iFrame that receives and displays numbers
+├── malicious/                 # Security demonstration files
+│   ├── xss-exploit.html              # XSS demo (same origin, port 3000) - JavaScript inline
+│   ├── origin-verification.html      # Cross-origin demo (port 3001) - JavaScript inline
+│   ├── XSS-EXPLOIT-DEMO.md           # XSS exploit documentation
+│   ├── ORIGIN-VERIFICATION-DEMO.md   # Origin verification documentation
+│   ├── INPUT-VALIDATION-DEMO.md      # Input validation documentation
+│   ├── CSP-DEMO.md                   # Content Security Policy documentation
+│   ├── MESSAGE-STRUCTURE-VALIDATION-DEMO.md  # Message structure validation documentation
+│   ├── RATE-LIMITING-DEMO.md         # Rate limiting documentation
+│   ├── SVG-INJECTION-DEMO.md         # SVG injection documentation
+│   ├── ERROR-HANDLING-DEMO.md        # Error handling documentation
+│   ├── HARDCODED-ORIGIN-DEMO.md      # Hardcoded origin documentation
+│   ├── HTTPS-ENFORCEMENT-DEMO.md     # HTTPS enforcement documentation
+│   └── FRAME-ANCESTORS-DEMO.md       # Frame ancestors protection documentation
+├── css/                       # Shared stylesheets
+│   ├── style.css              # Styles for main pages
+│   └── iframe.css             # Styles for iframe
+├── js/                        # Production JavaScript files
+│   ├── main.js                # JavaScript for production pages
+│   └── iframe.js              # JavaScript for iframe
+├── SECURITY-ISSUES.md         # Comprehensive security analysis
 └── README.md                  # This file
 ```
 
