@@ -13,7 +13,7 @@ function sendHandshake() {
 window.addEventListener('message', (event) => {
     if (event.origin !== PARENT_ORIGIN) return;
 
-    if (event.data && event.data.type === 'handshakeAcknowledged') {
+    if (event.data && event.data.type === 'handshakeAck') {
         console.log('Handshake acknowledged by parent');
     }
 

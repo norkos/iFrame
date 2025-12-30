@@ -15,7 +15,7 @@ window.addEventListener('message', (event) => {
         console.log('iFrame handshake complete - ready to receive messages');
         
         iframe.contentWindow.postMessage({
-            type: 'handshakeAcknowledged'
+            type: 'handshakeAck'
         }, IFRAME_ORIGIN);
     }
 });
