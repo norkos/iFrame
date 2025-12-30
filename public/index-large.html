@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Large Number Selector with iFrame</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Large Number Selector</h1>
+        
+        <div class="selector-container">
+            <label>Select a number (100-110):</label>
+            <div class="number-grid">
+                <button class="number-btn" data-number="101">101</button>
+                <button class="number-btn" data-number="102">102</button>
+                <button class="number-btn" data-number="103">103</button>
+                <button class="number-btn" data-number="104">104</button>
+                <button class="number-btn" data-number="105">105</button>
+                <button class="number-btn" data-number="106">106</button>
+                <button class="number-btn" data-number="107">107</button>
+                <button class="number-btn" data-number="108">108</button>
+                <button class="number-btn" data-number="109">109</button>
+                <button class="number-btn" data-number="110">110</button>
+            </div>
+            <div class="status" id="status">No number selected</div>
+        </div>
+
+        <div class="iframe-container">
+            <iframe id="numberFrame" src="/iframe" title="Number Display"></iframe>
+        </div>
+    </div>
+
+    <script src="/js/main-large.js"></script>
+</body>
+</html>
+
