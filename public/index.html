@@ -32,41 +32,7 @@
         </div>
     </div>
 
-    <script>
-        const buttons = document.querySelectorAll('.number-btn');
-        const iframe = document.getElementById('numberFrame');
-        const status = document.getElementById('status');
-        let selectedNumber = null;
-
-        // Wait for iframe to load before sending messages
-        iframe.addEventListener('load', () => {
-            console.log('iFrame loaded and ready');
-        });
-
-        buttons.forEach(button => {
-            button.addEventListener('click', () => {
-                // Remove selected class from all buttons
-                buttons.forEach(btn => btn.classList.remove('selected'));
-                
-                // Add selected class to clicked button
-                button.classList.add('selected');
-                
-                // Get the selected number
-                selectedNumber = parseInt(button.getAttribute('data-number'));
-                
-                // Update status
-                status.textContent = `Selected: ${selectedNumber}`;
-                
-                // Send message to iframe via postMessage
-                iframe.contentWindow.postMessage({
-                    type: 'numberSelected',
-                    number: selectedNumber
-                }, '*'); // In production, use specific origin instead of '*'
-                
-                console.log(`Sent number ${selectedNumber} to iframe`);
-            });
-        });
-    </script>
+    <script src="/js/main.js"></script>
 </body>
 </html>
 
