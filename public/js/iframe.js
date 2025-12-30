@@ -1,7 +1,6 @@
 const numberContainer = document.getElementById('numberContainer');
-const PARENT_ORIGIN = window.location.origin; // Use same origin for security
+const PARENT_ORIGIN = window.location.origin;
 
-// Send handshake message to parent when iframe is ready
 function sendHandshake() {
     if (window.parent && window.parent !== window) {
         window.parent.postMessage({
@@ -11,9 +10,7 @@ function sendHandshake() {
     }
 }
 
-// Listen for messages from parent window
 window.addEventListener('message', (event) => {
-    // Verify origin for security
     if (event.origin !== PARENT_ORIGIN) return;
 
     if (event.data && event.data.type === 'handshakeAcknowledged') {
@@ -24,22 +21,17 @@ window.addEventListener('message', (event) => {
         const number = event.data.number;
         console.log('Received number:', number);
         
-        // Render the number as an image (using large styled text)
         renderNumber(number);
     }
 });
 
-// Send handshake when DOM is ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', sendHandshake);
 } else {
-    // DOM is already ready
     sendHandshake();
 }
 
 function renderNumber(number) {
-    // Create a visual representation of the number
-    // Using SVG for better image-like rendering
     const svg = `
         <svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -65,6 +57,5 @@ function renderNumber(number) {
     `;
 }
 
-// Log when iframe script is loaded
 console.log('iFrame script loaded');
 
