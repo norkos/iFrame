@@ -12,6 +12,11 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+// Serve large numbers page
+app.get('/large', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index-large.html'));
+});
+
 // Serve iframe page
 app.get('/iframe', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'iframe.html'));
