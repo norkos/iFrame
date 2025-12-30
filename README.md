@@ -30,10 +30,11 @@ npm start
 The applications will be available at:
 - **Small Numbers**: `http://localhost:3000/` (numbers 1-10)
 - **Large Numbers**: `http://localhost:3000/large` (numbers 101-110)
+- **XSS Demo (Same Origin)**: `http://localhost:3000/xss-exploit` (demonstrates innerHTML vulnerability)
 
 ## How It Works
 
-1. Both applications (`index.html` and `index-large.html`) display clickable number buttons
+1. Production applications (`index.html` and `index-large.html`) display clickable number buttons
 2. When a number is selected, it's sent to the iframe using `postMessage()`
 3. The shared iframe (`iframe.html`) listens for messages and renders the selected number as an SVG image
 4. The number is displayed with a smooth fade-in animation
@@ -42,20 +43,22 @@ The applications will be available at:
 ## iFrame Reusability
 
 This project demonstrates how a single iframe component can be reused across multiple applications:
-- Both pages use the same iframe (`/iframe`) and JavaScript (`iframe.js`)
+- Both production pages use the same iframe (`/iframe`) and JavaScript (`js/iframe.js`)
 - The iframe doesn't need to know which application is using it
 - The PostMessage API allows seamless communication regardless of the source
 - The handshake pattern ensures reliable communication from any parent page
 
 ## Security Demonstration
 
-The project includes a security demo that demonstrates what happens when origin verification is disabled:
+The project includes security demos that demonstrate vulnerabilities when security measures are disabled:
 
-**⚠️ Warning**: The demo shows a security vulnerability. To see it in action:
+### Demo 1: Cross-Origin Attack (Origin Verification)
 
-1. **Disable origin verification in `iframe.js`**:
+**⚠️ Warning**: This demo shows what happens when origin verification is disabled.
+
+1. **Disable origin verification in `js/iframe.js`**:
    - Replace `PARENT_ORIGIN` with `'*'` in the `postMessage()` calls
-   - Comment out the origin check: `//if (event.origin !== PARENT_ORIGIN) return;`
+   - Change origin check to: `if (event.origin !== '*') return;` (or comment it out)
 
 2. **Start both servers**:
    ```bash
@@ -68,33 +71,54 @@ The project includes a security demo that demonstrates what happens when origin 
 
 3. **Visit `http://localhost:3001`** - The demo page runs on port 3001 (different origin) but can still inject unauthorized numbers into the iframe on port 3000.
 
+### Demo 2: XSS Attack (innerHTML Vulnerability)
+
+**⚠️ Warning**: This demo shows the XSS vulnerability with innerHTML usage.
+
+1. **Visit `http://localhost:3000/xss-exploit`** - XSS exploit demo (same origin)
+2. **Click the red "Inject XSS Payload" button** - Demonstrates how innerHTML can execute malicious scripts
+3. You should see an alert popup saying "you failed"
+
 **Why this matters:**
-- Without origin verification, ANY website (even from a different origin/port) can send messages to your iframe
+- **Origin Verification**: Without it, ANY website (even from a different origin/port) can send messages to your iframe
+- **innerHTML Usage**: Using `innerHTML` with user input allows XSS attacks, even from the same origin
 - Malicious sites can manipulate your iframe's content from any origin
 - Different ports = different origins (e.g., `localhost:3000` ≠ `localhost:3001`)
-- Origin verification (`PARENT_ORIGIN` check) is essential for security
 
-**Best Practice**: Always verify `event.origin` in production code to prevent unauthorized cross-origin communication.
+**Best Practices**: 
+- Always verify `event.origin` in production code to prevent unauthorized cross-origin communication
+- Use `textContent` or `createElement` instead of `innerHTML` with user input
 
 ## Project Structure
 
 ```
-├── server.js              # Express server (port 3000)
-├── server-malicious.js    # Malicious demo server (port 3001) for security demonstration
-├── package.json           # Dependencies
+├── server.js                  # Express server (port 3000)
+├── server-malicious.js        # Malicious demo server (port 3001) for security demonstration
+├── package.json               # Dependencies
 ├── public/
-│   ├── index.html         # Small numbers page (1-10)
-│   ├── index-large.html   # Large numbers page (101-110)
-│   ├── demo-malicious.html # Security demo page (shows vulnerability)
-│   ├── iframe.html        # Shared iFrame that receives and displays numbers
-│   ├── css/
-│   │   ├── style.css      # Styles for main pages
-│   │   └── iframe.css     # Styles for iframe
-│   └── js/
-│       ├── main.js        # JavaScript for small numbers page
-│       ├── main-large.js  # JavaScript for large numbers page
-│       ├── demo-malicious.js # JavaScript for security demo
-│       └── iframe.js      # Shared JavaScript for iframe
-└── README.md              # This file
+│   ├── index.html             # Small numbers page (1-10)
+│   ├── index-large.html       # Large numbers page (101-110)
+│   ├── iframe.html            # Shared iFrame that receives and displays numbers
+│   ├── malicious/             # Security demonstration files
+│   │   ├── xss-exploit.html          # XSS demo (same origin, port 3000) - JavaScript inline
+│   │   └── origin-verification.html  # Cross-origin demo (port 3001) - JavaScript inline
+│   ├── css/                   # Shared stylesheets
+│   │   ├── style.css          # Styles for main pages
+│   │   └── iframe.css         # Styles for iframe
+│   └── js/                     # Production JavaScript files
+│       ├── main.js            # JavaScript for production pages
+│       └── iframe.js          # JavaScript for iframe
+└── README.md                  # This file
 ```
+
+## Routes
+
+**Production (port 3000):**
+- `/` → `index.html`
+- `/large` → `index-large.html`
+- `/iframe` → `iframe.html`
+- `/xss-exploit` → `malicious/xss-exploit.html`
+
+**Malicious Demo (port 3001):**
+- `/` → `malicious/origin-verification.html`
 

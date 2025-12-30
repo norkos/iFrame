@@ -5,11 +5,11 @@ const app = express();
 const PORT = 3001;
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'demo-malicious.html'));
+  res.sendFile(path.join(__dirname, 'public', 'malicious', 'origin-verification.html'));
 });
 
 app.use('/css', express.static(path.join(__dirname, 'public', 'css')));
-app.use('/js', express.static(path.join(__dirname, 'public', 'js')));
+app.use('/malicious/js', express.static(path.join(__dirname, 'public', 'malicious', 'js')));
 
 
 app.listen(PORT, () => {

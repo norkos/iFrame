@@ -1,5 +1,5 @@
 const numberContainer = document.getElementById('numberContainer');
-const PARENT_ORIGIN =  window.location.origin;
+const PARENT_ORIGIN =  window.location.origin; // or http://localhost:3000 // SECURITY ISSUE: * allows any origin to send messages to the iframe
 
 function sendHandshake() {
     if (window.parent && window.parent !== window) {
@@ -11,7 +11,8 @@ function sendHandshake() {
 }
 
 window.addEventListener('message', (event) => {
-    if (event.origin !== PARENT_ORIGIN) return; // SECURITY ISSUE: * allows any origin to send messages to the iframe
+    // SECURITY ISSUE: allows any origin to send messages to the iframe
+    if (event.origin !== PARENT_ORIGIN) return; 
 
     if (event.data && event.data.type === 'handshakeAck') {
         console.log('Handshake acknowledged by parent');

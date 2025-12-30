@@ -4,22 +4,25 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-// Serve main page
+// Serve production pages
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Serve large numbers page
 app.get('/large', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index-large.html'));
 });
 
-// Serve iframe page
 app.get('/iframe', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'iframe.html'));
 });
 
-// Serve static files only from css and js directories
+// Serve malicious demo pages
+app.get('/xss-exploit', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'malicious', 'xss-exploit.html'));
+});
+
+// Serve static files
 app.use('/css', express.static(path.join(__dirname, 'public', 'css')));
 app.use('/js', express.static(path.join(__dirname, 'public', 'js')));
 
