@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Selector with iFrame</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Number Selector</h1>
+        
+        <div class="selector-container">
+            <label>Select a number (1-10):</label>
+            <div class="number-grid">
+                <button class="number-btn" data-number="1">1</button>
+                <button class="number-btn" data-number="2">2</button>
+                <button class="number-btn" data-number="3">3</button>
+                <button class="number-btn" data-number="4">4</button>
+                <button class="number-btn" data-number="5">5</button>
+                <button class="number-btn" data-number="6">6</button>
+                <button class="number-btn" data-number="7">7</button>
+                <button class="number-btn" data-number="8">8</button>
+                <button class="number-btn" data-number="9">9</button>
+                <button class="number-btn" data-number="10">10</button>
+            </div>
+            <div class="status" id="status">No number selected</div>
+        </div>
+
+        <div class="iframe-container">
+            <iframe id="numberFrame" src="/iframe" title="Number Display"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.number-btn');
+        const iframe = document.getElementById('numberFrame');
+        const status = document.getElementById('status');
+        let selectedNumber = null;
+
+        // Wait for iframe to load before sending messages
+        iframe.addEventListener('load', () => {
+            console.log('iFrame loaded and ready');
+        });
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove selected class from all buttons
+                buttons.forEach(btn => btn.classList.remove('selected'));
+                
+                // Add selected class to clicked button
+                button.classList.add('selected');
+                
+                // Get the selected number
+                selectedNumber = parseInt(button.getAttribute('data-number'));
+                
+                // Update status
+                status.textContent = `Selected: ${selectedNumber}`;
+                
+                // Send message to iframe via postMessage
+                iframe.contentWindow.postMessage({
+                    type: 'numberSelected',
+                    number: selectedNumber
+                }, '*'); // In production, use specific origin instead of '*'
+                
+                console.log(`Sent number ${selectedNumber} to iframe`);
+            });
+        });
+    </script>
+</body>
+</html>
+

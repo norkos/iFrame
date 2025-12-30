@@ -1,0 +1,13 @@
+{
+  "name": "iframe-postmessage",
+  "version": "1.0.0",
+  "description": "Web page with number selector that sends to iframe via postMessage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+
