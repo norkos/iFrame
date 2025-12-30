@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Demo - Malicious Communication</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .warning {
+            background: #ff4444;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .demo-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+        .demo-info li {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="warning">
+            ⚠️ SECURITY DEMONSTRATION - This page shows how a malicious site can exploit an iframe when origin verification is disabled. To play with it replace "PARENT_ORIGIN" in iframe.js with "*"
+        </div>
+        
+        <div class="demo-info">
+            <strong>What this demonstrates:</strong><br>
+            This page runs on <strong>port 3001</strong> but communicates with an iframe on <strong>port 3000</strong> (different origin).<br>
+            When the iframe doesn't verify the origin, ANY website can:
+            <ul>
+                <li>Send fake messages to the iframe from a different origin</li>
+                <li>Manipulate the displayed number</li>
+                <li>Intercept communication</li>
+            </ul>
+            <strong>This is why PARENT_ORIGIN verification is critical!</strong>
+        </div>
+
+        <h1>🔓 Unauthorized Number Injector</h1>
+        
+        <div class="selector-container">
+            <label>Inject any number into the iframe (no origin check):</label>
+            <div class="number-grid">
+                <button class="number-btn" data-number="999">999</button>
+                <button class="number-btn" data-number="666">666</button>
+                <button class="number-btn" data-number="777">777</button>
+                <button class="number-btn" data-number="888">888</button>
+                <button class="number-btn" data-number="1111">1111</button>
+                <button class="number-btn" data-number="9999">9999</button>
+                <button class="number-btn" data-number="12345">12345</button>
+                <button class="number-btn" data-number="99999">99999</button>
+                <button class="number-btn" data-number="0">0</button>
+                <button class="number-btn" data-number="-1">-1</button>
+            </div>
+            <div class="status" id="status">No number injected</div>
+        </div>
+
+        <div class="iframe-container">
+            <iframe id="numberFrame" src="http://localhost:3000/iframe" title="Number Display"></iframe>
+        </div>
+    </div>
+
+    <script src="/js/demo-malicious.js"></script>
+</body>
+</html>
+

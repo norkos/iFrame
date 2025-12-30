@@ -4,7 +4,8 @@
   "description": "Web page with number selector that sends to iframe via postMessage",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "demo": "node server-malicious.js"
   },
   "dependencies": {
     "express": "^4.18.2"

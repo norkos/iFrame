@@ -1,17 +1,17 @@
 const numberContainer = document.getElementById('numberContainer');
-const PARENT_ORIGIN = window.location.origin;
+const PARENT_ORIGIN =  window.location.origin;
 
 function sendHandshake() {
     if (window.parent && window.parent !== window) {
         window.parent.postMessage({
             type: 'iFrameReady'
-        }, PARENT_ORIGIN);
+        }, PARENT_ORIGIN); // SECURITY ISSUE: * allows any origin to send messages to the iframe
         console.log('Handshake sent to parent window');
     }
 }
 
 window.addEventListener('message', (event) => {
-    if (event.origin !== PARENT_ORIGIN) return;
+    if (event.origin !== PARENT_ORIGIN) return; // SECURITY ISSUE: * allows any origin to send messages to the iframe
 
     if (event.data && event.data.type === 'handshakeAck') {
         console.log('Handshake acknowledged by parent');

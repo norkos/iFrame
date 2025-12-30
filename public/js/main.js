@@ -1,7 +1,7 @@
 const buttons = document.querySelectorAll('.number-btn');
 const iframe = document.getElementById('numberFrame');
 const statusElement = document.getElementById('status');
-const IFRAME_ORIGIN = window.location.origin;
+const IFRAME_ORIGIN = 'http://localhost:3000'; // window.location.origin;
 
 let selectedNumber = null;
 let iframeReady = false;
